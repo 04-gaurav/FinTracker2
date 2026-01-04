@@ -1,38 +1,125 @@
-.App {
-  text-align: center;
+/* ===== RESET ===== */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+#root {
+  height: 100%;
+  width: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Nunito", sans-serif;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ===== APP BACKGROUND ===== */
+.app-bg {
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+  background-size: 300% 300%;
+  animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== HEADER ===== */
+.header {
+  padding: 16px 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-orbit {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00f5a0, #00d9f5);
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  animation: pulse 3s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(0, 245, 160, 0.8);
+}
+
+.logo-icon {
+  font-size: 22px;
+  font-weight: 900;
+  color: #003b44;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.app-title {
+  font-size: 30px;
+  font-weight: 700;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.app-title span {
+  color: #00f5a0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ===== BUTTON ===== */
+.btn-dashboard {
+  padding: 10px 18px;
+  background: linear-gradient(45deg, #fbc531, #e1b12c);
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ===== MAIN AREA ===== */
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+}
+
+.app-title {
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ad3a3a, #00f5a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-title span {
+  background: linear-gradient(90deg, #00f5a0, #c0f500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
